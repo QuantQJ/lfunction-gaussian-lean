@@ -1,0 +1,44 @@
+lfunction-gaussian-lean
+Copyright 2025-2026 James C. Kerr (QuantQJ)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Files in lg/
+------------
+
+New in this repository:
+  lg/LGauss.lean, lg/LGauss/Limit.lean, lg/LGauss/Abstract.lean, lg/LGauss/Dirichlet.lean,
+  lg/LGauss/Product.lean, lg/LGauss/Sqrt5.lean, lg/AxiomCheck.lean.
+
+From weil-gaussian-lean (https://github.com/QuantQJ/weil-gaussian-lean), commit
+4c72ebdd5a530f2b1439dd09662f430ac305eac0, Copyright 2025-2026 James C. Kerr (QuantQJ), Apache-2.0:
+  - unchanged: lg/Reduction.lean, lg/ExplicitFormula.lean, lg/HorizontalDecay.lean,
+    lg/RealSideBound.lean, lg/ExpSumLowerBound.lean;
+  - changed: lg/TestFunctions.lean (lemma hasDerivAt_Gt) and lg/GaussianTest.lean (lemmas
+    hasDerivAt_gaussD, hasDerivAt_gauss', hasDerivAt_gaussR1). In each lemma the two lines
+    `convert h using 1` / `ring` were replaced by `exact h.congr_deriv (by ring)`, so that the files
+    compile with Lean v4.33.0-rc2. The diffs are patches/TestFunctions.lean.patch and
+    patches/GaussianTest.lean.patch;
+  - lg/PrimePowerBound.lean: declarations copied from GaussianTraceFormula.lean (primeBound,
+    primeBound_nonneg, summable_primeBound) and from FleetPrimeOnlyRH.lean, lines 28-338 (thetaW to
+    tsum_rW_le), with their namespaces and text, under a new header and `import Mathlib`.
+
+By the same author, not part of weil-gaussian-lean:
+  lg/AbstractGaussianCriterion.lean.
+
+Third-party software
+--------------------
+
+This repository contains no file of the following projects. It is built against them.
+
+- anthropics/formal-math (https://github.com/anthropics/formal-math), folder zeta23, commit
+  6bb031d7ecd6f25331359cd20e5d4333f389da9b. "Zeta23 - a Lean 4 formalization of critical-line
+  zero-proportion theorems", Copyright 2026 Anthropic, PBC. Licensed under the Apache License,
+  Version 2.0. See zeta23/NOTICE in that repository for the third-party code it contains.
+  patches/zeta23-lakefile.toml.patch is a diff against the file zeta23/lakefile.toml of that
+  repository; it quotes three lines of that file as context and appends six lines (a comment and the
+  declaration of the library LGauss with srcDir = "lg"). Applying it produces a modified copy of an
+  Apache-2.0 file of Anthropic, PBC; the modification is the one described here.
+
+- Mathlib (https://github.com/leanprover-community/mathlib4), revision
+  51e6992efd06126df61a496bebf8f49482a4e129, Apache-2.0.

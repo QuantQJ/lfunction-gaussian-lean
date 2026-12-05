@@ -1,0 +1,12 @@
+--- weil-gaussian-lean/TestFunctions.lean	2026-12-05 11:43:35.309586601 -0600
++++ lg/TestFunctions.lean	2026-12-05 11:57:16.931440168 -0600
+@@ -219,8 +219,7 @@
+     have h1 : HasDerivAt (fun s : ℂ => (s - 1 / 2) * (u : ℂ)) (1 * (u : ℂ)) s :=
+       ((hasDerivAt_id s).sub_const _).mul_const _
+     have h2 := (h1.cexp).const_mul (g u)
+-    convert h2 using 1
+-    ring
++    exact h2.congr_deriv (by ring)
+ 
+ /-- **`Gt a g` is entire** for `g` continuous. -/
+ theorem Gt_differentiable {a : ℝ} {g : ℝ → ℂ} (hg : Continuous g) :

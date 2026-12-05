@@ -1,0 +1,12 @@
+--- lakefile.toml.orig	2026-12-05 11:54:22.353829038 -0600
++++ formal-math/zeta23/lakefile.toml	2026-12-05 12:19:18.421397482 -0600
+@@ -29,3 +29,9 @@
+ [[lean_lib]]
+ name = "Solution"
+ roots = ["Solution"]
++
++# Added for the Gaussian explicit formula and criteria (sources in lg/).
++[[lean_lib]]
++name = "LGauss"
++srcDir = "lg"
++roots = ["ExplicitFormula", "HorizontalDecay", "Reduction", "TestFunctions", "GaussianTest", "RealSideBound", "ExpSumLowerBound", "AbstractGaussianCriterion", "PrimePowerBound", "LGauss", "AxiomCheck"]

@@ -1,0 +1,30 @@
+--- weil-gaussian-lean/GaussianTest.lean	2026-12-05 11:43:35.115584587 -0600
++++ lg/GaussianTest.lean	2026-12-05 11:58:12.019475144 -0600
+@@ -211,15 +211,13 @@
+ lemma hasDerivAt_gaussD (b α u : ℝ) : HasDerivAt (gaussD b α) (-2 * (b : ℂ)) u := by
+   have h := ((hasDerivAt_ofReal u).const_mul (-2 * (b : ℂ))).sub_const (I * (α : ℂ))
+   unfold gaussD
+-  convert h using 1
+-  ring
++  exact h.congr_deriv (by ring)
+ 
+ lemma hasDerivAt_gauss' (b α u : ℝ) :
+     HasDerivAt (fun x => gaussD b α x * gauss b α x)
+       ((-2 * (b : ℂ) + gaussD b α u ^ 2) * gauss b α u) u := by
+   have h := (hasDerivAt_gaussD b α u).mul (hasDerivAt_gauss b α u)
+-  convert h using 1
+-  ring
++  exact h.congr_deriv (by ring)
+ 
+ lemma norm_gaussD_le {b : ℝ} (hb : 0 < b) (α u : ℝ) : ‖gaussD b α u‖ ≤ 2 * b * |u| + |α| := by
+   unfold gaussD
+@@ -257,8 +255,7 @@
+   have h := (hc'.ofReal_comp.mul (hasDerivAt_gauss b α u)).add
+     (hc.ofReal_comp.mul (hasDerivAt_gauss' b α u))
+   unfold gaussR1 gaussR2
+-  convert h using 1
+-  ring
++  exact h.congr_deriv (by ring)
+ 
+ lemma deriv2_gaussR (R b α : ℝ) : deriv (deriv (gaussR R b α)) = gaussR2 R b α := by
+   rw [deriv_gaussR]

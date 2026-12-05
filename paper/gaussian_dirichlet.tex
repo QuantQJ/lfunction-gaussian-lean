@@ -1,0 +1,341 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\begin{document}
+\title[A Gaussian form of Weil's criterion for Dirichlet $L$-functions]{A Gaussian form of Weil's positivity criterion\\ for Dirichlet $L$-functions}
+\author{James C. Kerr}
+\date{December 5, 2026}
+\subjclass[2020]{Primary 11M26; Secondary 11M06, 11M20, 68V20}
+\keywords{Generalized Riemann hypothesis, Dirichlet $L$-functions, Weil's criterion, explicit formula, Gaussian test functions, formal verification}
+\begin{abstract}
+Let $\chi$ be a primitive Dirichlet character modulo $q>1$. We prove the explicit formula for $L(s,\chi)$ with the
+Gaussian test functions $e^{-bu^2-i\alpha u}$, which expresses the Gaussian-smoothed density of the nontrivial
+zeros as a function $A^\chi_b(\alpha)$ built from the primes, the conductor and the digamma function. We then
+prove that the Riemann hypothesis for $L(s,\chi)$ is equivalent to each of the following: $\re A^\chi_b(\alpha)\ge0$
+for all $\alpha\in\R$ and $0<b\le1$; a two-point inequality for $\re A^\chi_b$, given one positive value at each width;
+and a bound $O(b^{-1/2})$ at each fixed $\alpha$ for $A^\chi_b(\alpha)$, for the twisted sum over prime powers,
+or for the twisted sum over primes. The same statements are proved for the product $\zeta(s)L(s,\chi_5)$, with
+$\chi_5$ the quadratic character modulo~$5$. This is the companion of \cite{Kerr}, which treats $\zeta$. All statements
+are formally verified in Lean~4 with Mathlib, on top of the compactly supported explicit formula of the
+library \cite{zeta23}.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+Throughout, $q>1$ is an integer, $\chi$ is a primitive Dirichlet character modulo $q$, and $\kappa=0$ if $\chi$ is
+even, $\kappa=1$ if $\chi$ is odd. A \emph{nontrivial zero} of $L(s,\chi)$ is a zero $\rho$ with $0<\re\rho<1$; its
+multiplicity is $m_\rho$, and we put
+\[
+\gamma_\rho=(\rho-\tfrac12)/i ,
+\]
+so that $|\im\gamma_\rho|<\tfrac12$, and $\re\rho=\tfrac12$ if and only if $\gamma_\rho$ is real. By $\mathrm{GRH}(\chi)$ we mean the
+statement that every zero $s$ of $L(s,\chi)$ with $0<\re s<1$ has $\re s=\tfrac12$. For $b>0$ and $\alpha\in\R$ let
+\[
+g_{b,\alpha}(u)=e^{-bu^2-i\alpha u},\qquad
+G_{b,\alpha}(z)=\int_{\R}g_{b,\alpha}(u)e^{izu}\,du=\sqrt{\pi/b}\;e^{-(z-\alpha)^2/(4b)}\quad(z\in\C),
+\]
+as in \cite{Kerr}. With $\psi=\Gamma'/\Gamma$, $\Lambda$ the von Mangoldt function, and $\theta(n)=\log n$ if $n$ is
+prime, $\theta(n)=0$ otherwise, define
+\begin{align*}
+W^{\kappa}_b(\alpha)&=\frac1{2\pi}\int_{\R}G_{b,\alpha}(r)\,\re\psi\big(\tfrac14+\tfrac\kappa2+\tfrac{ir}2\big)\,dr,\\
+S^{\chi}_b(\alpha)&=\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\Big(\chi(n)\,g_{b,\alpha}(\log n)+\overline{\chi(n)}\,g_{b,\alpha}(-\log n)\Big),\\
+T^{\chi}_b(\alpha)&=\sum_{n\ge1}\frac{\theta(n)}{\sqrt n}\Big(\chi(n)\,g_{b,\alpha}(\log n)+\overline{\chi(n)}\,g_{b,\alpha}(-\log n)\Big),\\
+A^{\chi}_b(\alpha)&=W^{\kappa}_b(\alpha)+\log\frac q\pi-S^{\chi}_b(\alpha).
+\end{align*}
+The function $A^\chi_b(\alpha)$ involves no zeros of $L(s,\chi)$.
+
+\begin{theorem}[Gaussian explicit formula]\label{thm:EF}
+For every $b>0$ and $\alpha\in\R$ the integral defining $W^\kappa_b(\alpha)$ and the series defining
+$S^\chi_b(\alpha)$ converge absolutely, the sum over the nontrivial zeros of $L(s,\chi)$ below converges absolutely, and
+\begin{equation}\label{eq:EF}
+\sum_\rho m_\rho\,G_{b,\alpha}(\gamma_\rho)=A^\chi_b(\alpha).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Sign criterion]\label{thm:sign}
+$\mathrm{GRH}(\chi)$ holds if and only if $\re A^\chi_b(\alpha)\ge0$ for all $\alpha\in\R$ and all $0<b\le1$.
+\end{theorem}
+
+\begin{theorem}[Two-point criterion]\label{thm:two}
+{\rm(a)} If $\mathrm{GRH}(\chi)$ holds, then for all $b>0$ and all $\alpha,h\in\R$
+\begin{equation}\label{eq:two}
+\big(\re A^\chi_b(\alpha+h)\big)^2\le e^{h^2/(2b)}\;\re A^\chi_b(\alpha)\;\re A^\chi_b(\alpha+2h).
+\end{equation}
+{\rm(b)} Suppose that for every $0<b\le1$ there is $\alpha_0\in\R$ with $\re A^\chi_b(\alpha_0)>0$. Then
+$\mathrm{GRH}(\chi)$ holds if and only if \eqref{eq:two} holds for all $0<b\le1$ and all $\alpha,h\in\R$.
+\end{theorem}
+
+\begin{theorem}[$O(b^{-1/2})$ criterion]\label{thm:bound}
+Each of the following is equivalent to $\mathrm{GRH}(\chi)$:
+\begin{itemize}
+\item[(i)] for every $\alpha\in\R$ there is $C$ with $|A^\chi_b(\alpha)|\le C\sqrt{\pi/b}$ for all $0<b\le1$;
+\item[(ii)] for every $\alpha\in\R$ there is $C$ with $|S^\chi_b(\alpha)|\le C\sqrt{\pi/b}$ for all $0<b\le1$;
+\item[(iii)] for every $\alpha\in\R$ there is $C$ with $|T^\chi_b(\alpha)|\le C\sqrt{\pi/b}$ for all $0<b\le1$.
+\end{itemize}
+Moreover, for $\kappa\in\{0,1\}$ there is $C\ge0$ with $|W^\kappa_b(\alpha)|\le C\,(9+2\alpha^2)\sqrt{\pi/b}$ for all
+$\alpha\in\R$ and $0<b\le1$.
+\end{theorem}
+
+In (iii) only primes appear, and there is no pole term, in contrast with the case of $\zeta$
+\cite[Theorem~3]{Kerr}.
+
+\subsection*{The product $\zeta(s)L(s,\chi_5)$}
+Let $\chi_5$ be the quadratic character modulo $5$; it is even and primitive. For $\zeta$ put
+\begin{align*}
+P_b(\alpha)&=G_{b,\alpha}(i/2)+G_{b,\alpha}(-i/2),\qquad
+A^{\zeta}_b(\alpha)=P_b(\alpha)+W^{0}_b(\alpha)-\log\pi-S^{1}_b(\alpha),
+\end{align*}
+where $S^1_b$ and $T^1_b$ are $S^\chi_b$ and $T^\chi_b$ with $\chi(n)$ replaced by $1$, and let
+\[
+A^{K}_b(\alpha)=A^\zeta_b(\alpha)+A^{\chi_5}_b(\alpha),\qquad T^{K}_b(\alpha)=T^1_b(\alpha)+T^{\chi_5}_b(\alpha).
+\]
+By $\mathrm{RH}(\zeta L_5)$ we mean the statement that every zero $s$ of $\zeta(s)L(s,\chi_5)$ with $0<\re s<1$ has
+$\re s=\tfrac12$.
+
+\begin{theorem}\label{thm:K}
+{\rm(a)} For $b>0$ and $\alpha\in\R$, $\sum_\rho m_\rho\,G_{b,\alpha}(\gamma_\rho)=A^\zeta_b(\alpha)$, the sum over
+the nontrivial zeros of $\zeta$; and the sum of $G_{b,\alpha}(\gamma_\rho)$ over the nontrivial zeros of $\zeta$ and of
+$L(s,\chi_5)$, each listed with its multiplicity, equals $A^K_b(\alpha)$.
+
+{\rm(b)} $\mathrm{RH}(\zeta L_5)$ holds if and only if $\re A^K_b(\alpha)\ge0$ for all $\alpha\in\R$ and $0<b\le1$.
+
+{\rm(c)} If $\mathrm{RH}(\zeta L_5)$ holds, then \eqref{eq:two} holds with $A^K$ in place of $A^\chi$ for all $b>0$ and
+$\alpha,h\in\R$. If for every $0<b\le1$ there is $\alpha_0$ with $\re A^K_b(\alpha_0)>0$, then $\mathrm{RH}(\zeta L_5)$
+holds if and only if \eqref{eq:two} holds with $A^K$ in place of $A^\chi$ for all $0<b\le1$ and $\alpha,h\in\R$.
+
+{\rm(d)} $\mathrm{RH}(\zeta L_5)$ holds if and only if for every $\alpha\in\R$ there is $C$ with
+$|A^K_b(\alpha)|\le C\sqrt{\pi/b}$ for all $0<b\le1$; and if and only if for every $\alpha\in\R$ there is $C$ with
+$|P_b(\alpha)-T^K_b(\alpha)|\le C\sqrt{\pi/b}$ for all $0<b\le1$.
+\end{theorem}
+
+In (a) a common zero of $\zeta$ and $L(s,\chi_5)$ is counted with the sum of the two multiplicities. The sum
+$T^K_b(\alpha)$ runs over the rational primes with the weight $1+\chi_5(p)$.
+
+\subsection*{Relation to known results}
+Weil \cite{Weil} showed that the Riemann hypothesis is equivalent to the nonnegativity of
+the zero side of the explicit formula on a class of test functions. For $\zeta$, \cite{Kerr} shows that the
+Gaussians $g_{b,\alpha}$ with $0<b\le1$ suffice and derives the two-point and primes-only forms; the proofs there use
+only two properties of the zeros, stated in Proposition~\ref{prop:abstract} below, and the present paper applies the
+same argument to $L(s,\chi)$. The Gaussian zero sum for $\zeta$ is also studied in \cite{ZZ}, where its growth rate
+as $b\to0$ is shown to detect zeros off the critical line. For Dirichlet $L$-functions, Weil's criterion with
+compactly supported test functions is recorded in \cite[Theorem~2.1]{Eid}, and positivity of Weil's form for
+$L(s,\chi)$ on compact windows is derived in \cite{Mori} from the verification of the hypothesis up to a finite height. The explicit formula for $L(s,\chi)$ and compactly
+supported test functions \cite[Theorem~5.12]{IK}, \cite{Weil,Bombieri} is formalized in the library \cite{zeta23},
+which accompanies \cite{AF}; it is the starting point here. Another Lean development that applies the same
+formalized formula, to the character modulo $4$ with a test function of Ingham, is \cite{Chiron}.
+
+\section{From compact support to Gaussians}
+For $k\colon\R\to\C$ write $\hat k(z)=\int_\R k(u)e^{izu}\,du$. The library \cite{zeta23} proves, for every twice
+continuously differentiable $k$ of compact support, that $\sum_\rho m_\rho\hat k(\gamma_\rho)$ converges absolutely
+and
+\begin{equation}\label{eq:EFc}
+\begin{aligned}
+\sum_\rho m_\rho\,\hat k(\gamma_\rho)={}&-\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\Big(\chi(n)k(\log n)+\overline{\chi(n)}k(-\log n)\Big)\\
+&+\frac1{2\pi}\int_\R\hat k(r)\Big(\re\psi\big(\tfrac14+\tfrac\kappa2+\tfrac{ir}2\big)+\log\frac q\pi\Big)dr .
+\end{aligned}
+\end{equation}
+The Gaussian $g_{b,\alpha}$ is not of compact support. Let $g_R=c_R\,g_{b,\alpha}$, where $c_R$ is a smooth cutoff
+equal to $1$ on $[-R/2,R/2]$ and to $0$ outside $[-R,R]$ (the family of \cite{Kerr}). Then:
+\begin{itemize}
+\item[(1)] $\hat g_R(z)\to G_{b,\alpha}(z)$ for every $z\in\C$, and there is $M$ with
+$|\hat g_R(z)|\le M/(1+(\re z)^2)$ for all $R\ge2$ and $|\im z|\le\tfrac12$ (two integrations by parts, with bounds on
+$g_R''$ uniform in $R$);
+\item[(2)] $\sum_\rho m_\rho/(1+|\gamma_\rho|^2)<\infty$, from the local count of zeros in \cite{zeta23};
+\item[(3)] $|\re\psi(\tfrac14+\tfrac\kappa2+\tfrac{ir}2)|\le K(1+|r|)^{1/2}$, from the bounds for the gamma factor in
+\cite{zeta23};
+\item[(4)] $|g_R(u)|\le e^{-bu^2}$ and $|\chi(n)|\le1$.
+\end{itemize}
+By dominated convergence, (1) and (2) give the convergence of the zero sums, with majorant
+$m_\rho/(1+|\gamma_\rho|^2)$; (4) gives the convergence of the prime-power sums, with majorant
+$2\Lambda(n)e^{-b\log^2n}$; and (1) and (3) give the convergence of the integrals, with majorant
+$(1+|r|)^{-3/2}$. Passing to the limit $R\to\infty$ in \eqref{eq:EFc} for $k=g_R$ gives \eqref{eq:EFc} for
+$k=g_{b,\alpha}$. Since $\int_\R G_{b,\alpha}(r)\,dr=2\pi$, the term with $\log(q/\pi)$ is $\log(q/\pi)$, and
+\eqref{eq:EF} follows. This proves Theorem~\ref{thm:EF}. The same argument applied to the formula for $\zeta$ in
+\cite{zeta23}, which has the additional term $\hat k(i/2)+\hat k(-i/2)$, gives the first part of
+Theorem~\ref{thm:K}(a).
+
+\section{The criteria}
+\begin{proposition}\label{prop:abstract}
+Let $(t_x)_{x\in X}$ be a family of complex numbers with $|\im t_x|<\tfrac12$ for all $x$ and
+$\sum_x1/(1+(\re t_x)^2)<\infty$. For $b>0$ the sum $\Sigma_b(\alpha)=\sum_xG_{b,\alpha}(t_x)$ converges absolutely, and:
+\begin{itemize}
+\item[(i)] every $t_x$ is real if and only if $\re\Sigma_b(\alpha)\ge0$ for all $\alpha\in\R$ and $0<b\le1$;
+\item[(ii)] every $t_x$ is real if and only if for every $\alpha\in\R$ there is $C$ with
+$|\Sigma_b(\alpha)|\le C\sqrt{\pi/b}$ for all $0<b\le1$;
+\item[(iii)] if every $t_x$ is real, then
+$(\re\Sigma_b(\alpha+h))^2\le e^{h^2/(2b)}\re\Sigma_b(\alpha)\re\Sigma_b(\alpha+2h)$ for all $b>0$ and $\alpha,h\in\R$;
+conversely, if this inequality holds for all $0<b\le1$ and $\alpha,h\in\R$, and for every $0<b\le1$ there is $\alpha_0$
+with $\re\Sigma_b(\alpha_0)>0$, then every $t_x$ is real.
+\end{itemize}
+\end{proposition}
+\begin{proof}[Outline]
+This is the argument of \cite{Kerr}, in which the zeros of $\zeta$ enter only through the two hypotheses. Put
+$s=1/(4b)$ and, for $t=x+iy$, $v_\alpha(t)=y^2-(x-\alpha)^2$ and $\theta_\alpha(t)=-2y(x-\alpha)$, so that
+$G_{b,\alpha}(t)=\sqrt{\pi/b}\,e^{sv_\alpha(t)}e^{is\theta_\alpha(t)}$. The points with $|\re t_x-\alpha|\ge1$
+contribute at most $C\sqrt{\pi/b}\,e^{-3s/4}$ for $s\ge\tfrac14$, and finitely many points remain. If every $t_x$ is
+real, each term is $\sqrt{\pi/b}\,e^{-s(t_x-\alpha)^2}>0$; this gives the sign, the bound in (ii) from the
+summability hypothesis, and the inequality in (iii) by the Cauchy--Schwarz inequality. If some $t_{x_0}$ is not real,
+then for a suitable centre $\alpha$ near $\re t_{x_0}$ the maximum $M$ of $v_\alpha$ over the family is positive and is
+attained on a finite set $D$; the sum is $\sqrt{\pi/b}\,e^{sM}\sum_{x\in D}e^{is\theta_\alpha(t_x)}$ up to an error
+$O(\sqrt{\pi/b}\,e^{s(M-\varepsilon)})$. A finite sum of unimodular exponentials does not tend to $0$ as
+$s\to\infty$, which contradicts the bound in (ii); and its real part is negative, of size comparable to the number of
+terms, along a sequence $s\to\infty$, which contradicts (i). For the converse in (iii), taking $\alpha+2h=\alpha_0$
+gives $\re\Sigma_b(\alpha)\re\Sigma_b(\alpha_0)\ge0$, hence $\re\Sigma_b(\alpha)\ge0$ for every $\alpha$, and (i)
+applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorems \ref{thm:sign}, \ref{thm:two} and \ref{thm:bound}]
+List the numbers $\gamma_\rho$, each $m_\rho$ times. Since $0<\re\rho<1$ we have $|\im\gamma_\rho|<\tfrac12$, and
+$\sum_\rho m_\rho/(1+(\re\gamma_\rho)^2)<\infty$ by item (2) of Section~2. Every $\gamma_\rho$ is real if and only if
+$\mathrm{GRH}(\chi)$ holds. By Theorem~\ref{thm:EF}, $\Sigma_b(\alpha)=A^\chi_b(\alpha)$, so
+Proposition~\ref{prop:abstract} gives Theorem~\ref{thm:sign}, Theorem~\ref{thm:two} and
+Theorem~\ref{thm:bound}(i).
+
+For the rest of Theorem~\ref{thm:bound} let $0<b\le1$, so that $1\le\sqrt{\pi/b}$. By item (3) of Section~2 and
+$|G_{b,\alpha}(r)|\le\sqrt{\pi/b}\,(9+2\alpha^2)/(1+r^2)$ for real $r$, we get
+$|W^\kappa_b(\alpha)|\le C(9+2\alpha^2)\sqrt{\pi/b}$. The constant $\log(q/\pi)$ is at most
+$|\log(q/\pi)|\sqrt{\pi/b}$. Hence $A^\chi_b(\alpha)$ and $-S^\chi_b(\alpha)$ differ by $O(\sqrt{\pi/b})$ at each
+fixed $\alpha$, and (i) is equivalent to (ii). Finally $S^\chi_b(\alpha)-T^\chi_b(\alpha)$ is the contribution of the
+proper prime powers $p^k$, $k\ge2$; since $|\chi(n)|\le1$, the estimate of \cite[proof of Theorem~3]{Kerr}
+(Chebyshev's bound and partial summation for $k=2$, absolute convergence for $k\ge3$) bounds it by a constant times
+$\sqrt{\pi/b}$, uniformly in $\alpha$ and in the coefficients. So (ii) is equivalent to (iii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:K}]
+The character $\chi_5$ takes the values $1,-1,-1,1$ at $1,2,3,4$; it is even, and it is primitive because its
+conductor divides $5$ and is not $1$. Take for $(t_x)$ the disjoint union of the two families of ordinates, each
+listed with multiplicity. The two hypotheses of Proposition~\ref{prop:abstract} hold for the union, all its members
+are real if and only if $\mathrm{RH}(\zeta L_5)$ holds, and by Theorem~\ref{thm:EF} and its analogue for $\zeta$ the
+sum $\Sigma_b(\alpha)$ equals $A^\zeta_b(\alpha)+A^{\chi_5}_b(\alpha)=A^K_b(\alpha)$. This gives (a), (b), (c) and the first
+part of (d). For the second part, $A^K_b(\alpha)-\big(P_b(\alpha)-T^K_b(\alpha)\big)$ is the sum of two archimedean
+terms, two constants and two sums over proper prime powers, each $O(\sqrt{\pi/b})$ at fixed $\alpha$ as in the proof of
+Theorem~\ref{thm:bound}.
+\end{proof}
+
+\section{Formal verification}
+\begin{sloppypar}
+The statements of Section~1 are checked in Lean~4 (v4.33.0-rc2) \cite{Lean4} against Mathlib \cite{mathlib} at revision
+\texttt{51e6992}, the versions pinned by the folder \texttt{zeta23} of \cite{zeta23} at commit \texttt{6bb031d}.
+The Dirichlet $L$-function is Mathlib's \texttt{DirichletCharacter.LFunction} \cite{LS}. The sources are in the
+repository accompanying this note, \texttt{github.com/QuantQJ/lfunction-gaussian-lean}. They are compiled inside a checkout of
+\cite{zeta23}, as an additional library; the build of this library and of the modules of \cite{zeta23} and Mathlib
+on which it depends completed with 8819 jobs. The file \texttt{AxiomCheck.lean} lists 25 theorems, namely those of the files \texttt{Dirichlet.lean},
+\texttt{Product.lean} and \texttt{Sqrt5.lean} named in the table below; each of them depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The build log and the output of the axiom check are in the folder \texttt{verification}.
+\end{sloppypar}
+
+\smallskip
+\begin{center}
+\small
+\begin{tabular}{p{0.36\textwidth}p{0.58\textwidth}}
+Statement & Lean name \\
+\hline
+\multicolumn{2}{l}{\emph{File} \texttt{LGauss/Dirichlet.lean} (namespace \texttt{LGauss})}\\
+Theorem \ref{thm:EF}, formula \eqref{eq:EF} & \texttt{gaussian\_explicit\_formula}\\
+Theorem \ref{thm:EF}, convergence & \texttt{summable\_zero\_sum}, \texttt{summable\_primePowerSum}, \texttt{integrable\_archTerm}\\
+Hypotheses of Prop.~\ref{prop:abstract} for $L(s,\chi)$ & \texttt{zeros\_stripFamily}, \texttt{GRH\_iff\_im\_eq\_zero}\\
+Theorem \ref{thm:sign} & \texttt{GRH\_iff\_arithSide\_nonneg}\\
+Theorem \ref{thm:two}(a) & \texttt{twoPoint\_of\_GRH}\\
+Theorem \ref{thm:two}(b) & \texttt{GRH\_iff\_twoPoint}, \texttt{GRH\_of\_twoPoint}\\
+Theorem \ref{thm:bound}(i) & \texttt{GRH\_iff\_arithSide\_bound}\\
+Theorem \ref{thm:bound}(ii) & \texttt{GRH\_iff\_primePowerSum\_bound}\\
+Theorem \ref{thm:bound}(iii) & \texttt{GRH\_iff\_primeSum\_bound}\\
+Theorem \ref{thm:bound}, bound for $W^\kappa_b$ & \texttt{norm\_archTerm\_le}\\[2pt]
+\multicolumn{2}{l}{\emph{File} \texttt{LGauss/Product.lean} (namespace \texttt{LGauss})}\\
+Theorem \ref{thm:K}(a), $\zeta$ & \texttt{zeta\_gaussian\_explicit\_formula}\\[2pt]
+\multicolumn{2}{l}{\emph{File} \texttt{LGauss/Sqrt5.lean} (namespace \texttt{LGauss})}\\
+$\chi_5$ even and primitive & \texttt{$\chi_5$\_even}, \texttt{$\chi_5$\_isPrimitive}\\
+Theorem \ref{thm:K}(a), product & \texttt{gaussian\_explicit\_formula\_K}, \texttt{zerosK\_stripFamily}\\
+Theorem \ref{thm:K}(b) & \texttt{RHzetaL5\_iff\_arithSideK\_nonneg}\\
+Theorem \ref{thm:K}(c) & \texttt{twoPoint\_of\_RHzetaL5}, \texttt{RHzetaL5\_iff\_twoPoint}, \texttt{RHzetaL5\_of\_twoPoint}\\
+Theorem \ref{thm:K}(d) & \texttt{RHzetaL5\_iff\_arithSideK\_bound}, \texttt{RHzetaL5\_iff\_pole\_primeSumK\_bound}\\[2pt]
+\multicolumn{2}{l}{\emph{File} \texttt{LGauss/Limit.lean} (namespace \texttt{LGauss})}\\
+Section 2, item (1) & \texttt{tendsto\_paperFT\_gaussR}, \texttt{exists\_uniform\_paperFT\_gaussR}\\
+Section 2, limits & \texttt{tendsto\_zero\_sum}, \texttt{tendsto\_prime\_sum}, \texttt{tendsto\_arch}\\[2pt]
+\multicolumn{2}{l}{\emph{File} \texttt{LGauss/Abstract.lean} (namespace \texttt{LGauss})}\\
+Section 2, general form & \texttt{gaussian\_formula}, \texttt{integral\_gaussHat}\\
+Proper prime powers & \texttt{norm\_twSum\_sub\_le}\\[2pt]
+\multicolumn{2}{l}{\emph{File} \texttt{AbstractGaussianCriterion.lean} (namespace \texttt{AbstractGaussianCriterion})}\\
+Proposition \ref{prop:abstract}(i) & \texttt{im\_eq\_zero\_iff\_heat\_positivity}\\
+Proposition \ref{prop:abstract}(ii) & \texttt{im\_eq\_zero\_iff\_trace\_bound}\\
+Proposition \ref{prop:abstract}(iii) & \texttt{twoPoint\_of\_im\_eq\_zero}, \texttt{im\_eq\_zero\_of\_twoPoint}
+\end{tabular}
+\end{center}
+\smallskip
+
+\begin{sloppypar}
+\noindent Formula \eqref{eq:EFc} is the theorem \texttt{Zeta23.ThmE.EF\_lit\_chi\_L} of \cite{zeta23}, and the
+formula for $\zeta$ is \texttt{Zeta23.WeilEF.EF\_lit\_zetaZeroConfig}; items (2) and (3) of Section~2 are derived from
+\texttt{localCountChi}, \texttt{zero\_sum\_inv\_sq\_gen} and \texttt{gammaFactsChi} of the same library. Nothing of
+\cite{zeta23} is copied; one of its files, the build configuration \texttt{lakefile.toml}, is modified by six added
+lines that declare the additional library. The Gaussian test functions and their cutoffs, the bound for the
+proper prime powers and Proposition~\ref{prop:abstract} are files of the author, the first two taken from the
+sources of \cite{Kerr}; the repository lists them and the changes made.
+\end{sloppypar}
+
+\begin{sloppypar}
+In the formal statements $A^\chi_b(\alpha)$ is the complex number \texttt{arithSide $\chi$ b $\alpha$}, and the
+statements are phrased with its real part and its norm, as above. $\mathrm{GRH}(\chi)$ is \texttt{LGauss.GRH $\chi$}
+and $\mathrm{RH}(\zeta L_5)$ is \texttt{LGauss.RHzetaL5}, with the definitions given in Section~1; the zero sum in
+\eqref{eq:EF} is taken over the set of nontrivial zeros with the factor $m_\rho$, the order of vanishing. In
+\texttt{GRH\_iff\_twoPoint} and \texttt{RHzetaL5\_iff\_twoPoint} the existence of $\alpha_0$ is a hypothesis of the
+equivalence. Under $\mathrm{GRH}(\chi)$ this hypothesis holds as soon as $L(s,\chi)$ has a nontrivial zero, since then
+every term of \eqref{eq:EF} is positive; the existence of such a zero is not part of the formal statements.
+\end{sloppypar}
+
+\begin{sloppypar}
+The following are not formalized: the identity
+$S^\chi_b(\alpha)=2\re\sum_n\Lambda(n)\chi(n)n^{-1/2-i\alpha}e^{-b\log^2n}$, which follows from
+$g_{b,\alpha}(-u)=\overline{g_{b,\alpha}(u)}$; the form
+$W^\kappa_b(\alpha)=\pi^{-1/2}\int_\R e^{-u^2}\re\psi\big(\tfrac14+\tfrac\kappa2+\tfrac i2(\alpha+2\sqrt b\,u)\big)\,du$
+obtained by the substitution $r=\alpha+2\sqrt b\,u$; the rewriting of $T^K_b$ as a sum over the prime ideals of
+$\mathbb{Z}[(1+\sqrt5)/2]$ and of $\zeta(s)L(s,\chi_5)$ as the Dedekind zeta function of $\mathbb{Q}(\sqrt5)$; and the
+identification of $A^\zeta_b(\alpha)$ with the function $A_b(\alpha)$ of \cite{Kerr}, whose Lean definition is on a
+later version of Lean. The comparison of \eqref{eq:EFc} with the printed statement of \cite[Theorem~5.12]{IK} is that
+of \cite{zeta23}.
+\end{sloppypar}
+
+\subsection*{Acknowledgement}
+The Lean development and this note were prepared with the assistance of AI systems; every formal statement is
+checked by the Lean kernel.
+
+\begin{thebibliography}{99}
+\bibitem{AF} L.~Alp\"oge and R.~Furman, More than two thirds of the zeta zeros are simple and on the critical line,
+preprint, 2026, arXiv:2608.13637.
+\bibitem{zeta23} Anthropic, \emph{formal-math}, folder \texttt{zeta23}: a Lean~4 formalization of critical-line
+zero-proportion theorems, \texttt{github.com/anthropics/formal-math}, commit
+\texttt{6bb031d7ecd6f25331359cd20e5d4333f389da9b}, 2026.
+\bibitem{Bombieri} E.~Bombieri, Remarks on Weil's quadratic functional in the theory of prime numbers, I,
+\emph{Rend. Mat. Acc. Lincei} (9) \textbf{11} (2000), 183--233.
+\bibitem{Chiron} ChironTheCentaur, \emph{rh-lab-littlewood-mod4}, Lean~4 sources, 2026,\\ \texttt{github.com/ChironTheCentaur/rh-lab-littlewood-mod4}.
+\bibitem{Eid} S.~Eid, Windowed Weil positivity and the frame bound of Dirichlet zeros: the quartic character modulo
+five, preprint, Zenodo, 2026, doi:10.5281/zenodo.21326837.
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{53},
+Amer. Math. Soc., 2004.
+\bibitem{Kerr} J.~C.~Kerr, A Gaussian form of Weil's positivity criterion for the Riemann hypothesis, preprint,
+Zenodo, 2026, doi:10.5281/zenodo.24578252; Lean sources at \texttt{github.com/QuantQJ/weil-gaussian-lean}.
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
+\bibitem{LS} D.~Loeffler and M.~Stoll, Formalizing zeta and $L$-functions in Lean, \emph{Ann. Formaliz. Math.}
+\textbf{1} (2025); arXiv:2503.00959.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. CPP 2020}, ACM, 2020, 367--381.
+\bibitem{Mori} R.~Mori, Positivity of Weil's quadratic form for Dirichlet $L$-functions on windows
+$[-\frac12\log\mu,\frac12\log\mu]$ from verification of the generalized Riemann hypothesis up to height $H$:
+$\mu\le(1-o(1))(\log qH)^2$, preprint, Zenodo, 2026, doi:10.5281/zenodo.24416447.
+\bibitem{Weil} A.~Weil, Sur les ``formules explicites'' de la th\'eorie des nombres premiers,
+\emph{Comm. S\'em. Math. Univ. Lund}, Tome Suppl. (1952), 252--265.
+\bibitem{ZZ} M.~Zineddine and R.~Zawdovski, Gaussian spectral packets for the Riemann zeta function: exact local
+detection, prime-side reconstruction, and computational validation, preprint, Preprints.org, 2026,
+doi:10.20944/preprints202610.1267.v1.
+\end{thebibliography}
+\end{document}
