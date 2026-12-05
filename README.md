@@ -13,7 +13,7 @@ which treats ζ.
 ## Paper
 
 `paper/gaussian_dirichlet.pdf` — J. C. Kerr, *A Gaussian form of Weil's positivity criterion for
-Dirichlet L-functions*.
+Dirichlet L-functions*, Zenodo, 2026, [doi:10.5281/zenodo.24875223](https://doi.org/10.5281/zenodo.24875223).
 
 ## What is proved
 
