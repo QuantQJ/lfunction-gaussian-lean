@@ -166,6 +166,11 @@ import, and prints the axioms of the 25 theorems of `lg/AxiomCheck.lean`.
   applies `Zeta23.ThmE.EF_lit_chi_L` to the character modulo 4 with a test function of Ingham.
 - [weil-gaussian-lean](https://github.com/QuantQJ/weil-gaussian-lean): the same criteria for ζ.
 
+## Feedback
+
+- If you know an earlier statement, proof or formalization of a result here, please [open an issue](https://github.com/QuantQJ/lfunction-gaussian-lean/issues/new) with the reference.
+- Reports of an error, a gap in a proof, or a statement that does not say what this README claims are welcome the same way.
+
 ## License
 
 Lean sources: Apache-2.0. Credits and the description of changed files are in `NOTICE`.
